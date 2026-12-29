@@ -18,3 +18,6 @@ My other goal with this project is to assess a certain model of software develop
  - 80%:20% LLM:Human code.
  - Full version controlled context, LLM prompts are concatenations of persistent files that can be shared across models for adversarial review.
  - Layers of verification systems & constraints to provide extensive automated feedback & guidance to agents.
+
+
+Development notes are organized under 'context/', notes outside of 'context/llm-notes' are written by humans.
