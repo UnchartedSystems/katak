@@ -1,0 +1,25 @@
+{:paths ["src/shared" "src/server" "src/client" "resources"]
+
+ :deps
+ {org.clojure/clojure {:mvn/version "1.12.8"}
+  metosin/malli       {:mvn/version "0.20.4"}}
+
+ :aliases
+ {:dev
+  {:extra-paths ["dev"]}
+
+  :test
+  {:extra-paths ["test"]}
+
+  :nrepl
+  {:extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}}
+   :main-opts  ["-m" "nrepl.cmdline"
+                "--bind" "127.0.0.1"
+                "--port" "0"]}
+
+  :mcp
+  {:extra-deps
+   {io.github.bhauman/clojure-mcp
+    {:git/tag "v0.7.0"
+     :git/sha "bbb0a9f37fd5423d62a66d0b7efaf724993a4e64"}}
+   :exec-fn clojure-mcp.main/start}}}

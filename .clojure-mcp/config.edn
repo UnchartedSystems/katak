@@ -1,0 +1,2 @@
+{:start-repl-hint "devenv --no-tui -P dev shell -- katak-nrepl"
+ :cljfmt false}
