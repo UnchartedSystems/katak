@@ -1,13 +1,12 @@
 # Katak Agent Guide
 
-## Environment & Profiles (`devenv`)
+## Version Control
 
-This repository uses `devenv` (`require_version: "2.5.0"` in `devenv.yaml`) with `direnv` (`.envrc`) to pin JDK 25, Clojure CLI (`1.12.8`), `clojure-lsp`, `clj-kondo`, `babashka`, and `sqlite3`.
+This project uses Jujutsu on top of Git. `jj --help` is available if you would like to learn more.
 
-- `dev` (default): Full local developer & agent environment (`clojure`, `clojure-lsp`, `clj-kondo`, `bb`, `rg`, `jq`, `curl`, `katak-nrepl`, `katak-mcp`, plus `lsof` on Linux).
-- `build`: CI, linting, testing, and packaging (`clojure`, `clj-kondo`, `bb`, `git`; no LSP or MCP scripts).
-- `prod`: Lean server runtime (`java`, `sqlite3`, `cacert`, `jq`, `katak-run`).
-- `web`: Opt-in Node.js + `pnpm` for future ClojureScript work (combine as `devenv -P dev -P web shell`).
+## Notes & Context
+
+`./context/` is dedicated to the written context for this project, such as notes, specifications, task descriptions, plans, ideas, and research. Disregard the outdated contents of `./context/archive` and the disorganized generated contents of `./context/llm-notes` unless a task specifically calls for the contents of these folders.
 
 ## REPL-Driven Development (`clojure-mcp`)
 
@@ -28,17 +27,3 @@ This project integrates with `bhauman/clojure-mcp` (`:repl` profile: `list_nrepl
 ### Runtime & Interruption Notes (JDK 25)
 - On JDK 20+, an nREPL/MCP timeout does not guarantee halting an uncooperative CPU loop inside the target JVM. Keep searches, simulations, and benchmarks bounded with explicit step/time budgets rather than relying on nREPL interrupt.
 
-### Launching `clojure-mcp` from Non-`direnv` Clients
-GUI editors and standalone MCP clients typically do not load `.envrc`. Point them at `devenv` so `clojure-mcp` runs in the pinned toolchain and checkout root:
-
-```bash
-cd /path/to/katak
-exec devenv --no-tui -P dev shell -- katak-mcp
-```
-
-Before first launch from a client with a strict startup timeout, prewarm dependencies once:
-
-```bash
-clojure -Srepro -P -M:dev:test:nrepl
-clojure -Srepro -P -T:mcp
-```
